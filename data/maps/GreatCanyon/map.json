@@ -22,6 +22,11 @@
       "direction": "left",
       "offset": -1,
       "map": "MAP_SOLGORGE_TOWN"
+    },
+    {
+      "direction": "down",
+      "offset": 40,
+      "map": "MAP_RUSTURF_OVERPASS"
     }
   ],
   "object_events": [

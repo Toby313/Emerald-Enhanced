@@ -20,8 +20,13 @@
     },
     {
       "direction": "right",
-      "offset": 0,
+      "offset": 11,
       "map": "MAP_VERDANTURF_TOWN"
+    },
+    {
+      "direction": "right",
+      "offset": -22,
+      "map": "MAP_RUSTURF_OVERPASS"
     }
   ],
   "object_events": [

@@ -145,7 +145,7 @@
       "id": "LAYOUT_VERDANTURF_TOWN",
       "name": "VerdanturfTown_Layout",
       "width": 20,
-      "height": 38,
+      "height": 27,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_Mauville",
       "border_filepath": "data/layouts/VerdanturfTown/border.bin",
@@ -5790,6 +5790,16 @@
       "secondary_tileset": "gTileset_Desert",
       "border_filepath": "data/layouts/SolgorgeTown/border.bin",
       "blockdata_filepath": "data/layouts/SolgorgeTown/map.bin"
+    },
+    {
+      "id": "LAYOUT_RUSTURF_OVERPASS",
+      "name": "RusturfOverpass_Layout",
+      "width": 20,
+      "height": 33,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Desert",
+      "border_filepath": "data/layouts/RusturfOverpass/border.bin",
+      "blockdata_filepath": "data/layouts/RusturfOverpass/map.bin"
     }
   ]
 }

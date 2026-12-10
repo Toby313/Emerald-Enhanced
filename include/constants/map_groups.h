@@ -1,10 +1,6 @@
 #ifndef GUARD_CONSTANTS_MAP_GROUPS_H
 #define GUARD_CONSTANTS_MAP_GROUPS_H
 
-//
-// DO NOT MODIFY THIS FILE! It is auto-generated from data/maps/map_groups.json
-//
-
 // Map Group 0
 #define MAP_LITTLEROOT_TOWN       (0 | (0 << 8))
 #define MAP_OLDALE_TOWN           (1 | (0 << 8))
@@ -689,7 +685,8 @@
 #define MAP_MIRAGE_CAVE_HOUSE7      (10 | (28 << 8))
 
 // Map Group 29
-#define MAP_GREAT_CANYON (0 | (29 << 8))
+#define MAP_GREAT_CANYON     (0 | (29 << 8))
+#define MAP_RUSTURF_OVERPASS (1 | (29 << 8))
 
 // Map Group 30
 #define MAP_ROUTE110_TRICK_HOUSE_ENTRANCE                (0 | (30 << 8))
