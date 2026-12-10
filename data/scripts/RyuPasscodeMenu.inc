@@ -13,6 +13,7 @@ MC_GC_MENU::
 	case 649, MasterBallReward
 	case 622, KoutaMawileReward
 	case 550, OldCoinReward
+	case 120, SketchMewReward
 	goto MC_GC_NOREWARDSCCR
 
 MC_GC_NOREWARDSCCR::
@@ -50,14 +51,18 @@ MasterBallReward::
 KoutaMawileReward::
 	goto_if_set FLAG_RYU_PASSCODE_KOUTA, MC_GC_Received
 	getpartysize
+	compare VAR_RESULT, PARTY_SIZE
+	goto_if_eq MC_GC_NoPartySpace
 	special RyuGiveKoutaMawile
 	setmonmove VAR_TEMP_3, 0, MOVE_CRUNCH
 	setmonmove VAR_TEMP_3, 1, MOVE_BRICK_BREAK
 	setmonmove VAR_TEMP_3, 2, MOVE_IRON_HEAD
 	setmonmove VAR_TEMP_3, 3, MOVE_PLAY_ROUGH
 	additem ITEM_EXPERT_BELT, 1
+	addvar VAR_TEMP_3, 1
 	buffernumberstring 0, VAR_TEMP_3
 	msgbox MSG_KOUTA_GIFT MSGBOX_DEFAULT
+	setflag FLAG_RYU_PASSCODE_KOUTA
 	release
 	end
 
@@ -69,8 +74,42 @@ OldCoinReward::
 	release
 	end
 
+SketchMewReward::
+	call_if_unset FLAG_SYS_GAME_CLEAR, MC_GC_NotChampion
+	goto_if_set FLAG_TOBY_PASSCODE_MEW, MC_GC_Received
+	getpartysize
+	compare VAR_RESULT, PARTY_SIZE
+	goto_if_eq MC_GC_NoPartySpace
+	special TobyGiveSketchMew
+	setmonmove VAR_TEMP_3, 0, MOVE_SKETCH
+	setmonmove VAR_TEMP_3, 1, MOVE_METRONOME
+	setmonmove VAR_TEMP_3, 2, MOVE_NONE
+	setmonmove VAR_TEMP_3, 3, MOVE_NONE
+	additem ITEM_ANCIENT_COIN, 1
+	buffernumberstring 0, VAR_TEMP_3
+	msgbox MSG_MEW_GIFT MSGBOX_DEFAULT
+	setflag FLAG_TOBY_PASSCODE_MEW
+	release
+	end
+
+MC_GC_NoPartySpace::
+	msgbox MC_GC_NoPartySpaceMsg MSGBOX_DEFAULT
+	release
+	end
+
 MSG_KOUTA_GIFT:
 	.string "A level 80 Adamant Mawile with\ncustom moves, as well as an Expert Belt.\pIt's in slot {STR_VAR_1} of your party!\nCongrats on doing the contest challenge!\pThere's a message attached:\nRyuhouji: Thanks for playing\l{COLOR LIGHT_GREEN}{SHADOW GREEN}Emerald Enhanced!$"
+
+MSG_MEW_GIFT:
+	.string "A Mew with Sketch!\pChoose wisely, as Sketch can not\nbe relearned.\pI've also given you an Old Coin, in\ncase you wish to change its nature!$"
+
+MC_GC_NoPartySpaceMsg:
+	.string "Your party is full!$"
+	
+MC_GC_NotChampion::
+	msgbox MC_GC_NotChampionMsg MSGBOX_DEFAULT
+	release
+	end
 	
 MC_GC_Received::
 	msgbox MC_GC_ReceivedMsg MSGBOX_DEFAULT
@@ -81,7 +120,11 @@ MC_GC_NOREWARD:
 	.string "Nothing!$"
 	
 MasterBallRewardMsg:
-	.string "a Master Ball!$"
+	.string "A Master Ball!$"
+	
+MC_GC_NotChampionMsg:
+	.string "Sorry, this reward is reserved for\n"
+	.string "regional champions!$"
 	
 MC_GC_ReceivedMsg:
 	.string "Nothing! because you have already\n"

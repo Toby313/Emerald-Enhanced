@@ -510,6 +510,7 @@ gSpecials:: @ 81DBA64
 	def_special RyuBufferDifficultyValue
 	def_special RyuGenerateReward
 	def_special RyuGiveKoutaMawile
+	def_special TobyGiveSketchMew
 	def_special RyuWarp
 	def_special RyuWarp2
 	def_special RyuCheckTempVars

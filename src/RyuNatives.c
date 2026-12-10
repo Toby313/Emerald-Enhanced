@@ -731,7 +731,18 @@
         CreateMonWithNature(&gPlayerParty[partycount], SPECIES_MAWILE, 80, 31, NATURE_ADAMANT);
         SetMonData(&gPlayerParty[partycount], MON_DATA_ATK_EV, &iv);
         SetMonData(&gPlayerParty[partycount], MON_DATA_HP_EV, &iv);
-        VarSet(VAR_TEMP_3, 2);
+        VarSet(VAR_TEMP_3, partycount);
+    }
+
+    void TobyGiveSketchMew(void)
+    {
+        u8 iv = 252;
+        u8 partycount = CalculatePlayerPartyCount();
+
+        CreateMonWithNature(&gPlayerParty[partycount], SPECIES_MEW, 30, 31, NATURE_JOLLY);
+        SetMonData(&gPlayerParty[partycount], MON_DATA_ATK_EV, &iv);
+        SetMonData(&gPlayerParty[partycount], MON_DATA_HP_EV, &iv);
+        VarSet(VAR_TEMP_3, partycount);
     }
 
     void RyuWarp()//this and the function below were added because lana's quest script was so complicated, it overwrote other bits of RAM causing random crashes on
