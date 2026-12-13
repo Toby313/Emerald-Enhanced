@@ -466,7 +466,23 @@ void AnimParticleInVortex(struct Sprite *sprite)
     if (gBattleAnimArgs[6] == ANIM_ATTACKER)
         InitSpritePosToAnimAttacker(sprite, 0);
     else
+    {
         InitSpritePosToAnimTarget(sprite, FALSE);
+        if (gBattleAnimArgs[6] == ANIM_DEF_PARTNER)
+        {
+            u8 target;
+
+            if (!(gBattleTypeFlags & BATTLE_TYPE_DOUBLE))
+            {
+                DestroyAnimSprite(sprite);
+                return;
+            }
+
+            target = BATTLE_PARTNER(gBattleAnimTarget);
+            sprite->pos1.x += GetBattlerSpriteCoord2(target, BATTLER_COORD_X) - GetBattlerSpriteCoord2(gBattleAnimTarget, BATTLER_COORD_X);
+            sprite->pos1.y += GetBattlerSpriteCoord2(target, BATTLER_COORD_Y) - GetBattlerSpriteCoord2(gBattleAnimTarget, BATTLER_COORD_Y);
+        }
+    }
 
     sprite->data[0] = gBattleAnimArgs[3];
     sprite->data[1] = gBattleAnimArgs[2];

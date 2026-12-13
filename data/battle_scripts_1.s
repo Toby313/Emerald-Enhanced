@@ -375,6 +375,7 @@ gBattleScriptsForMoveEffects:: @ 82D86A8
     .4byte BattleScript_EffectDefendOrder
 	.4byte BattleScript_EffectHealOrder
 	.4byte BattleScript_EffectClangingScales
+	.4byte BattleScript_EffectGravelStorm
 
 BattleScript_EffectShadowSlam:
 	setmoveeffect MOVE_EFFECT_PARALYSIS
@@ -2132,6 +2133,7 @@ BattleScript_EffectJudgment:
 BattleScript_EffectFusionCombo:
 BattleScript_EffectRevelationDance:
 BattleScript_EffectBelch:
+BattleScript_EffectGravelStorm:
 
 BattleScript_HitFromAtkCanceler::
 	attackcanceler

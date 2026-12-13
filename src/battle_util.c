@@ -6971,6 +6971,9 @@ static u16 CalcMoveBasePower(u16 move, u8 battlerAtk, u8 battlerDef)
     case EFFECT_WEATHER_BALL:
         if (WEATHER_HAS_EFFECT && gBattleWeather & WEATHER_ANY)
             basePower *= 2;
+    case EFFECT_GRAVEL_STORM:
+        if (WEATHER_HAS_EFFECT && gBattleWeather & WEATHER_SANDSTORM_ANY)
+            basePower = (basePower * 3) / 2;
         break;
     case EFFECT_PURSUIT:
         if (gActionsByTurnOrder[GetBattlerTurnOrderNum(gBattlerTarget)] == B_ACTION_SWITCH)

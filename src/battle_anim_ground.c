@@ -14,6 +14,8 @@ static void AnimDigDirtMound(struct Sprite *);
 static void AnimBonemerangProjectile_Step(struct Sprite *);
 static void AnimBonemerangProjectile_End(struct Sprite *);
 static void AnimMudSportDirtFalling(struct Sprite *);
+static void AnimDirtScatterMultiTarget(struct Sprite *);
+static void AnimDirtScatterToBattler(struct Sprite *, u8);
 static void AnimTask_DigBounceMovement(u8);
 static void AnimTask_DigEndBounceMovementSetInvisible(u8);
 static void AnimTask_DigSetVisibleUnderground(u8);
@@ -76,7 +78,7 @@ const struct SpriteTemplate gSandAttackDirtSpriteTemplate =
     .anims = gDummySpriteAnimTable,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
-    .callback = AnimDirtScatter,
+    .callback = AnimDirtScatterMultiTarget,
 };
 
 static const union AnimCmd sAnim_MudSlapMud[] =
@@ -213,21 +215,15 @@ static void AnimBoneHitProjectile(struct Sprite *sprite)
     StoreSpriteCallbackInData6(sprite, DestroyAnimSprite);
 }
 
-// Moves a small dirt projectile towards the target mon.
-// arg 0: initial x pixel offset
-// arg 1: initial y pixel offset
-// arg 2: duration
-// arg 3: target x pixel offset
-// arg 4: target y pixel offset
-void AnimDirtScatter(struct Sprite *sprite)
+static void AnimDirtScatterToBattler(struct Sprite *sprite, u8 target)
 {
     u8 targetXPos, targetYPos;
     s16 xOffset, yOffset;
 
     InitSpritePosToAnimAttacker(sprite, 1);
 
-    targetXPos = GetBattlerSpriteCoord2(gBattleAnimTarget, 2);
-    targetYPos = GetBattlerSpriteCoord2(gBattleAnimTarget, 3);
+    targetXPos = GetBattlerSpriteCoord2(target, 2);
+    targetYPos = GetBattlerSpriteCoord2(target, 3);
 
     xOffset = Random2() & 0x1F;
     yOffset = Random2() & 0x1F;
@@ -241,6 +237,28 @@ void AnimDirtScatter(struct Sprite *sprite)
     sprite->data[4] = targetYPos + yOffset;
     sprite->callback = StartAnimLinearTranslation;
     StoreSpriteCallbackInData6(sprite, DestroySpriteAndMatrix);
+}
+
+// Moves a small dirt projectile towards the target mon.
+// arg 0: initial x pixel offset
+// arg 1: initial y pixel offset
+// arg 2: duration
+// arg 3: target x pixel offset
+// arg 4: target y pixel offset
+void AnimDirtScatter(struct Sprite *sprite)
+{
+    AnimDirtScatterToBattler(sprite, gBattleAnimTarget);
+}
+
+// arg 5: target battler (ANIM_TARGET or ANIM_DEF_PARTNER)
+static void AnimDirtScatterMultiTarget(struct Sprite *sprite)
+{
+    u8 target = gBattleAnimTarget;
+
+    if (gBattleAnimArgs[5] == ANIM_DEF_PARTNER && (gBattleTypeFlags & BATTLE_TYPE_DOUBLE))
+        target = BATTLE_PARTNER(gBattleAnimTarget);
+
+    AnimDirtScatterToBattler(sprite, target);
 }
 
 // Moves a particle of dirt in the Mud Sport animation.

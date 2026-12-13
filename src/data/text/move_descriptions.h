@@ -1622,8 +1622,8 @@ static const u8 sDRAGON_RUSHDescription[] = _(
     "May cause flinching.");
 
 static const u8 sPOWER_GEMDescription[] = _(
-    "Attacks with rays of light\n"
-    "that sparkle like diamonds.");
+    "Attacks with sparkling gems\n"
+    "that may lower accuracy.");
 
 static const u8 sVACUUM_WAVEDescription[] = _(
     "Whirls its fists to send\n"
@@ -2582,8 +2582,8 @@ static const u8 sMULTI_ATTACKDescription[] = _(
     "with Memories.");
 
 static const u8 sGRAVEL_STORMDescription[] = _(
-	"Summons and flings gravel\n"
-	"at enemies. May flinch.");
+	"Flings gravel at foes.\n"
+	"Boosted by sandstorms.");
 
 static const u8 sNIGHT_SLASHDescription[] = _(
     "Attacks the foe with\n"

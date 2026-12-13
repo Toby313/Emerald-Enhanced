@@ -983,7 +983,7 @@ const struct FacilityMon gBattleFrontierMons[NUM_FRONTIER_MONS] =
     },
     [FRONTIER_MON_MARACTUS_1] = { // Maractus-ExBelt (ID: 109)
         .species = SPECIES_MARACTUS,
-        .moves = {MOVE_ENERGY_BALL, MOVE_EARTH_POWER, MOVE_WEATHER_BALL, MOVE_SANDSTORM},
+        .moves = {MOVE_ENERGY_BALL, MOVE_EARTH_POWER, MOVE_GRAVEL_STORM, MOVE_SANDSTORM},
         .heldItem = ITEM_EXPERT_BELT,
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED,
         .nature = NATURE_MODEST,
@@ -1865,7 +1865,7 @@ const struct FacilityMon gBattleFrontierMons[NUM_FRONTIER_MONS] =
     },
     [FRONTIER_MON_MARACTUS_2] = { // Maractus-LifeOrb (ID: 207)
         .species = SPECIES_MARACTUS,
-        .moves = {MOVE_GIGA_DRAIN, MOVE_EARTH_POWER, MOVE_WEATHER_BALL, MOVE_SANDSTORM},
+        .moves = {MOVE_GIGA_DRAIN, MOVE_EARTH_POWER, MOVE_GRAVEL_STORM, MOVE_SANDSTORM},
         .heldItem = ITEM_LIFE_ORB,
         .evSpread = F_EV_SPREAD_SP_ATTACK | F_EV_SPREAD_SPEED,
         .nature = NATURE_MODEST,
