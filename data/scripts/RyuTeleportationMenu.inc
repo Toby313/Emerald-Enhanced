@@ -97,7 +97,7 @@ RT_Rustboro::
 	
 RT_Verdanturf::
     goto_if_unset FLAG_VISITED_VERDANTURF_TOWN, RT_NoFlag
-	warpteleport MAP_VERDANTURF_TOWN, 255, 13, 25
+	warpteleport MAP_VERDANTURF_TOWN, 255, 14, 14
 	waitstate
 	
 RT_Slateport::

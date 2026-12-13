@@ -1157,7 +1157,7 @@ script Ryu_ExpShareMenu{
 }
 
 script RyuDebug_Utility1 {
-	setvar(VAR_RYU_WEEK_COUNTER, 2)
+	call(RyuGivePokenav)
     end
 }
 

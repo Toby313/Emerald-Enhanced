@@ -236,7 +236,8 @@
 #define MAPSEC_ROUTE_100                    0xE8
 #define MAPSEC_SOLGORGE_TOWN                0xE9
 #define MAPSEC_GREAT_CANYON                 0xEA
-#define MAPSEC_NONE                         0xEB
+#define MAPSEC_RUSTURF_OVERPASS             0xEB
+#define MAPSEC_NONE                         0xEC
 //MAPSEC_NONE has to be at the end here, else some features won't work
 //When you add new mapsex, this will turn the empty tiles on the region map layout into those
 //Don't forget to turn them back into MAPSEC_NONE
