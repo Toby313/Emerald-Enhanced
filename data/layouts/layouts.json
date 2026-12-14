@@ -5800,6 +5800,16 @@
       "secondary_tileset": "gTileset_Desert",
       "border_filepath": "data/layouts/RusturfOverpass/border.bin",
       "blockdata_filepath": "data/layouts/RusturfOverpass/map.bin"
+    },
+    {
+      "id": "LAYOUT_RUSTURF_OVERPASS_HOUSE",
+      "name": "RusturfOverpass_House_Layout",
+      "width": 8,
+      "height": 7,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_GenericBuilding",
+      "border_filepath": "data/layouts/RusturfOverpass_House/border.bin",
+      "blockdata_filepath": "data/layouts/RusturfOverpass_House/map.bin"
     }
   ]
 }

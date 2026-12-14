@@ -1261,3 +1261,5 @@ Common_EventScript_LegendaryFlewAway:: @ 8273776
 	.include "data/maps/SolgorgeTown/scripts.inc"
 
 	.include "data/maps/RusturfOverpass/scripts.inc"
+
+	.include "data/maps/RusturfOverpass_House/scripts.inc"

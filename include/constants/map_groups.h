@@ -685,8 +685,9 @@
 #define MAP_MIRAGE_CAVE_HOUSE7      (10 | (28 << 8))
 
 // Map Group 29
-#define MAP_GREAT_CANYON     (0 | (29 << 8))
-#define MAP_RUSTURF_OVERPASS (1 | (29 << 8))
+#define MAP_GREAT_CANYON           (0 | (29 << 8))
+#define MAP_RUSTURF_OVERPASS       (1 | (29 << 8))
+#define MAP_RUSTURF_OVERPASS_HOUSE (2 | (29 << 8))
 
 // Map Group 30
 #define MAP_ROUTE110_TRICK_HOUSE_ENTRANCE                (0 | (30 << 8))

@@ -1,4 +1,12 @@
 
+RusturfOverpass_House_EventScript_ItemEscapeRope::
+	finditem ITEM_ESCAPE_ROPE
+	end
+
+RusturfOverpass_House_EventScript_ItemGoldNugget::
+	finditem ITEM_GOLD_NUGGET
+	end
+
 Route100_EventScript_ItemPotion::
 	finditem ITEM_POTION
 	end
